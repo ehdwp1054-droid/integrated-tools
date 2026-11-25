@@ -1,0 +1,7 @@
+# 패치 자동 백업 / 실행 산출물
+*.bak_*
+__pycache__/
+*.pyc
+logs/
+*.mgt
+.env

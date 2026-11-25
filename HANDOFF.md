@@ -1,0 +1,75 @@
+# HANDOFF.md — 지금까지의 작업 인수인계 (2026-11-26)
+
+claude.ai 대화에서 진행한 내용 요약. 다음 작업자(Claude Code)가 이어받기 위한 문서.
+
+## 지금 상태 (한눈에)
+- 기준 파일: 패치 1~47 적용 `integrated.py`. 패치 스크립트는 `tools/patches/` (24~47).
+- **사용자 확인 대기**: 패치 47 (계단실 외곽 박스 / 세로 치수) 을 실제 ZWCAD 에서 확인 중.
+  치수 글자가 아직 겹치면 그 부분 캡처를 받아 치수선 간격 조정.
+- 다음 후보: 케이스 2단계 2차 (탭3 '케이스' 선택칸 + 체크박스 정리) → 이후 UI 배치 개편.
+
+## 패치 이력 (24~47)
+| # | 파일 | 내용 |
+|---|---|---|
+| 24 | fix_stair_section_dims | 계단 B-B 세로 치수를 실제 가장 높은 수직재 기준으로 |
+| 25 | fix_excel_stair_values | `excel_layout_values(db)` — 계단 / 계단+보 엑셀 값 |
+| 26 | apply_upslope_beam_1_read | 상부경사+보: CAD 에서 보까지 읽기 |
+| 27 | apply_upslope_beam_2_draw | 상부경사+보 도면 / MGT (`upslope_beam_layout`) |
+| 28 | apply_upslope_beam_3_excel | 상부경사+보 엑셀 / 탭3 상태색 |
+| 29 | fix_section_read_lines | 선이 복잡한 단면 읽기 (선 역할 분석) |
+| 30 | fix_plan_read_panels | 평면읽기: 패널 인식, YS = 짧은 패널 + 경고 |
+| 31 | apply_opacity_hotkey | 창 투명도 단축키 내장 |
+| 32 | apply_hide_console | CMD 창 숨김 + 로그 파일 |
+| 33~36 | apply_ui_1_shell / ui_2_review / ui_3_modelspace / fix_ui_cad_cursor | ZWCAD 스타일 UI, 검토 브라우저, 모형공간, CAD 커서 |
+| 37 | fix_upslope_free_odd | 상부경사 자유장에 '어긋남 한 단' 포함 |
+| 38 | cleanup_stage1 | 정리 1단계: 안 쓰는 함수 8개 삭제, `_log_exc`, 오타 (결과 불변) |
+| 39 | fix_stair_y_mix | 계단실 Y 배치 실패율 67~73% → 0% (혼합 탐색 + 실패 알림) |
+| 40 | fix_opacity_wheel | 투명도 Alt + 마우스 휠 (마우스 아래 창) |
+| 41 | apply_case_1_core | 케이스 판정 `section_case` 한 곳으로 (결과 불변) |
+| 42 | apply_case_2_autoread | 단면읽기 하나로 케이스 자동 판별, 하부/상부/A-A 버튼 숨김 |
+| 43 | fix_case_stair_detect | 실제 도면 계단이 '보' 로 판별되던 문제: 선 기울기 정리 + 디딤판 사슬 |
+| 44 | fix_case_stair_ab | 계단이면 A-A(앞) / B-B(뒤) 매번 질문, B-B 버튼도 숨김 |
+| 45 | fix_stair_y_fallback | C-C 21@305 문제: 조건 없는 YS 는 여유 최소 + 부재 최소 |
+| 46 | fix_stair_bb_rise | B-B 미읽음 시 A-A 끝 높이에서 시작하는 리턴 계단으로 |
+| 47 | fix_stair_outline_dims | 계단 외곽 박스 슬래브까지, 오프셋 단면 세로 치수, 짧은 치수 겹침 |
+
+## 이번 세션의 주요 결정 (사용자)
+- 정리는 "1+2단계 먼저" → 1단계(38) / 2단계(39) 완료. 3단계(부재 목록 통일, 모드 표, 거대 함수 분리)는 Codex 의견 받고 결정.
+- 계단실 끝 여유: 지금 배치 유지. 305 촘촘 배치가 나은 경우도 있음. 바깥 609 + 여유 400~500 은 사용자가 판단.
+- 버튼이 너무 많아 헷갈림 → **케이스별 정리** 를 먼저, UI 배치 변경은 그 다음.
+- 단면읽기 하나로 케이스 자동 판별 (보 판별은 원래 잘 되던 기능 — 그대로 활용).
+- 계단 A-A / B-B 는 매번 묻는다.
+- 투명도: Alt + 휠.
+
+## 단면읽기 자동 판별 동작 (패치 42~44)
+1. 단면 전체 선택 → `snap_ortho_lines` (1mm 이하 기울기 정리, 같은 높이선 합치기)
+2. `classify_section_lines`: 계단(디딤판 사슬 3단 이상) → 위/아래 경사 → 평탄(보 유무)
+3. 케이스에 맞는 기존 읽기 함수를 `run_reads_with_lines` 로 같은 선을 넘겨 실행 (`_PICK_PRESET`)
+4. 결과 창 하나: "판별 / 근거 / 읽은 단면"
+- 계단실 체크가 켜져 있는데 판별이 다르면 "계단으로 읽을까요?" 질문.
+- `CASE_AUTO_READ = False` 면 예전 버튼 방식.
+- 시험: 19개 단면 + 선 기울기 ±0.01/0.1/0.5mm 노이즈 1,140건 오판별 0.
+
+## Codex (ChatGPT) 와의 논의 — Jetpost 노트
+- 코드 점검: https://www.jetpost.com/notes/qr4p88r4to/integrated-py-codex
+  - 반영: 계단 Y 혼합 배치, 실패 시 사유 표시. 정정 주고받음 (400 = 양끝 합계 하한).
+  - Codex 가 찾은 것: 혼합 배치에서 끝 여유를 큰 간격 기준으로 판정 (바깥 609 + 여유 >400 이 108건) → 사용자 결정으로 유지.
+  - 남은 것: `except: pass` 분류 숫자 재집계 (83 + 53 ≠ 132).
+- 공통 단면 모델(SectionModel) 설계: https://www.jetpost.com/notes/q2l458ur0e/sectionmodel-codex
+  - Codex 답변 대기. 제안 방향: 슬래브부터 모드 하나씩, 기존 경로와 병행 실행해 결과 동일 확인 후 전환.
+    새 기능(상부+하부 경사 동시)은 처음부터 모델 방식으로.
+
+## 남은 일 (우선순위 순)
+1. 패치 47 사용자 피드백 반영 (치수 글자 겹침 등)
+2. 케이스 2단계 2차: 탭3 '케이스' 선택칸, 경사/계단/상부경사 체크박스 숨김, 케이스 ↔ 플래그 (`section_case_flags`)
+3. 상부경사 보가 있어도 검토화면 이름은 '상부경사' — '상부경사+보' 로 바꿀지 사용자 확인 필요
+4. SectionModel (Codex 답변 후)
+5. 상부 + 하부 경사 동시 (원래 기능 개발 순서상 다음)
+6. 계단 / 경사 모드 벽연결재, 데크 + 상부경사, 내부 보 2개 이상 단면
+7. API 키 `.env` 분리
+8. 일반 X 배치(`calc_spacing`)도 끝 여유를 큰 간격 기준으로 판정 — 결과가 바뀌므로 별도 판단 필요
+
+## 알려진 주의점
+- 기존 계단 함수 `build_stair_profile` 은 수평 판정 허용오차가 0.001mm 로 매우 엄격 — 실제 도면은 `snap_ortho_lines` 를 거쳐야 함.
+- B-B 높이는 CAD 절대 Y 기준 (B-B 단면을 A-A 와 같은 바닥 기준으로 그려 둬야 함).
+- 검토 화면 / 탭3 상태 / 엑셀 / 도면이 같은 배치 함수를 쓰는지 항상 확인 (어긋남 버그의 주원인).
