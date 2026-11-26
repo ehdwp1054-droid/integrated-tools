@@ -5315,6 +5315,109 @@ def draw_beam_connect(ms,sec_ox,oy,sec_beam,last_left_x,first_right_x,beam_gap,u
             if bname_l: insert_block(ms,bname_l,sec_ox+last_left_x+brace_offset,v_base)
             if bname_r: insert_block(ms,bname_r,sec_ox+half+brace_offset,v_base)
 
+# ============================================================
+# 보 거푸집 상세 (보를 가로로 자른 단면)
+# ============================================================
+BEAM_FORM_DETAIL    = True    # False 면 예전처럼 보 외곽만
+BEAM_FORM_EURO_T    = 63.5    # 유로폼 두께
+BEAM_FORM_PLY_T     = 12.0    # 보 하부 합판
+BEAM_FORM_JOIST     = 50.0    # 장선 50x50 (js50 블록, 삽입점 = 아래 가운데)
+BEAM_FORM_JOIST_SP  = 120.0   # 장선 간격
+BEAM_FORM_PIPE_H    = 84.0    # 84 각관
+BEAM_FORM_PIPE_OUT  = 250.0   # 각관 끝 / 가새 발끝: 보 옆면에서 바깥으로
+BEAM_FORM_STRUT     = u"버팀목5050"   # 블록 이름 (삽입점 = 아래 가운데로 가정)
+BEAM_FORM_STRUT_W   = 50.0    # 버팀목 폭 = 합판 내민 길이
+BEAM_FORM_TIE_BLK   = u"플랫중앙"     # 플랫타이 양 끝 블록 (삽입점 = 유로폼 두께 가운데, 타이 중심선)
+BEAM_FORM_TIE_SP    = 300.0   # 플랫타이 간격 (보 하단부터)
+BEAM_FORM_TIE_TOP   = 150.0   # 플랫타이는 슬래브 하단에서 이만큼 아래까지만
+BEAM_FORM_TIE_LOW   = 150.0   # 300 간격이 하나도 안 들어가면 보 하단에서 이 높이 한 단
+BEAM_FORM_TIE_T     = 19.6    # 플랫타이 표기 폭
+BEAM_FORM_BRACE_TOP = 600.0   # 가새 윗단: 보 하단에서 이 높이 (거푸집이 낮으면 슬래브 하단)
+BEAM_FORM_BRACE_W   = 50.0    # 가새 표기 폭
+
+
+def beam_form_tie_levels(form_h):
+    """보 하단 기준 플랫타이 높이 목록. form_h = 보높이 - 슬래브두께."""
+    out = []
+    y = BEAM_FORM_TIE_SP
+    while y <= form_h - BEAM_FORM_TIE_TOP + 1e-6:
+        out.append(y)
+        y += BEAM_FORM_TIE_SP
+    if not out and form_h > BEAM_FORM_TIE_LOW + 1e-6:
+        out = [BEAM_FORM_TIE_LOW]
+    return out
+
+
+def beam_form_joist_xs(span):
+    """
+    장선 중심 X (가운데 = 0). 가운데부터 120 간격 / 가운데 양쪽 60 부터 120 간격
+    중 span(유로폼 바깥면 ~ 바깥면) 안에 장선이 통째로 더 많이 들어가는 쪽.
+    """
+    half = span / 2.0 - BEAM_FORM_JOIST / 2.0
+    best = []
+    for x0 in (0.0, BEAM_FORM_JOIST_SP / 2.0):
+        xs = []
+        x = x0
+        while x <= half + 1e-6:
+            xs.append(x)
+            if x > 1e-6:
+                xs.append(-x)
+            x += BEAM_FORM_JOIST_SP
+        if len(xs) > len(best):
+            best = xs
+    return sorted(best)
+
+
+def draw_beam_form_detail(ms, xl, xr, yb, ytl, ytr=None):
+    """
+    보 거푸집 상세. xl / xr = 보 좌·우면, yb = 보 하단,
+    ytl / ytr = 좌·우 보 옆면의 슬래브 하단 (상부경사면 서로 다름).
+    반환: {"ties": 플랫타이 단수, "joists": 장선 개수}
+    """
+    xl = float(xl); xr = float(xr); yb = float(yb); ytl = float(ytl)
+    ytr = ytl if ytr is None else float(ytr)
+    e = BEAM_FORM_EURO_T; s = BEAM_FORM_STRUT_W
+    y_ply = yb - BEAM_FORM_PLY_T                    # 합판 밑 = 장선 위
+    y_pipe = y_ply - BEAM_FORM_JOIST                # 장선 밑 = 각관 위
+    for x, sg, yt in ((xl, -1.0, ytl), (xr, 1.0, ytr)):
+        xo = x + sg * e
+        # 유로폼 (안쪽 면은 보 옆면 선)
+        draw_line(ms, xo, yb, xo, yt)
+        draw_line(ms, x, yb, xo, yb)
+        draw_line(ms, x, yt, xo, yt)
+        # 버팀목
+        insert_block(ms, BEAM_FORM_STRUT, xo + sg * s / 2.0, yb)
+        # 가새: 발끝은 각관 끝, 윗단은 유로폼 바깥면
+        f_o = x + sg * BEAM_FORM_PIPE_OUT
+        f_i = f_o - sg * BEAM_FORM_BRACE_W
+        t_i = xo
+        t_o = xo + sg * BEAM_FORM_BRACE_W
+        y_top = min(yb + BEAM_FORM_BRACE_TOP, yt)
+        draw_line(ms, f_i, y_pipe, t_i, y_top)
+        draw_line(ms, f_o, y_pipe, t_o, y_top)
+        draw_line(ms, f_o, y_pipe, f_i, y_pipe)
+        draw_line(ms, t_o, y_top, t_i, y_top)
+    # 합판 / 각관
+    draw_rect(ms, xl - e - s, y_ply, xr + e + s, yb)
+    draw_rect(ms, xl - BEAM_FORM_PIPE_OUT, y_pipe - BEAM_FORM_PIPE_H,
+              xr + BEAM_FORM_PIPE_OUT, y_pipe)
+    # 장선
+    xc = (xl + xr) / 2.0
+    js = beam_form_joist_xs(xr - xl + 2.0 * e)
+    for dx in js:
+        insert_block(ms, "js50", xc + dx, y_pipe)
+    # 플랫타이
+    ties = beam_form_tie_levels(min(ytl, ytr) - yb)
+    h = BEAM_FORM_TIE_T / 2.0
+    for lv in ties:
+        y = yb + lv
+        for dy in (-h, 0.0, h):
+            draw_line(ms, xl - e, y + dy, xr + e, y + dy)
+        insert_block(ms, BEAM_FORM_TIE_BLK, xl - e / 2.0, y)
+        insert_block(ms, BEAM_FORM_TIE_BLK, xr + e / 2.0, y)
+    return {"ties": len(ties), "joists": len(js)}
+
+
 def draw_section_outline(ms,ox,oy,length,height,slab_t,label="",has_beam=False,beam_x=0,beam_w=0,beam_h=0,is_deck=False,no_rect=False):
     # no_rect=True 면 외곽 사각형을 그리지 않는다. 하부 경사 단면처럼 외곽선을
     # draw_slope_outline 이 이미 그린 경우 상부 라인만 얹을 때 쓴다.
@@ -5324,6 +5427,8 @@ def draw_section_outline(ms,ox,oy,length,height,slab_t,label="",has_beam=False,b
         bx1=ox+beam_x; bx2=ox+beam_x+beam_w
         by_top=oy+height-slab_t; by_bot=oy+height-beam_h
         draw_line(ms,bx1,by_top,bx1,by_bot); draw_line(ms,bx1,by_bot,bx2,by_bot); draw_line(ms,bx2,by_bot,bx2,by_top)
+        if BEAM_FORM_DETAIL and not is_deck:
+            draw_beam_form_detail(ms, bx1, bx2, by_bot, by_top)
         draw_line(ms,ox,oy+height-slab_t,ox+beam_x,oy+height-slab_t)
         draw_line(ms,ox+beam_x+beam_w,oy+height-slab_t,ox+length,oy+height-slab_t)
         left_x2=ox+beam_x-63.5; right_x1=ox+beam_x+beam_w+63.5
@@ -8242,6 +8347,9 @@ def draw_upslope_beam_outline(ms, ox, oy, length, h_high, drop, high, slab_t,
     draw_line(ms, ox + bx0, oy + yt(bx0) - sv, ox + bx0, oy + yb)
     draw_line(ms, ox + bx0, oy + yb, ox + bx1, oy + yb)
     draw_line(ms, ox + bx1, oy + yb, ox + bx1, oy + yt(bx1) - sv)
+    if BEAM_FORM_DETAIL:
+        draw_beam_form_detail(ms, ox + bx0, ox + bx1, oy + yb,
+                              oy + yt(bx0) - sv, oy + yt(bx1) - sv)
     # 형틀선 (보 측면에서 63.5 띄움)
     segs = []
     if bx0 - 63.5 > 1e-6:

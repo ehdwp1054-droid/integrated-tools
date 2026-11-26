@@ -32,6 +32,7 @@ claude.ai 대화에서 진행한 내용 요약. 다음 작업자(Claude Code)가
 | 45 | fix_stair_y_fallback | C-C 21@305 문제: 조건 없는 YS 는 여유 최소 + 부재 최소 |
 | 46 | fix_stair_bb_rise | B-B 미읽음 시 A-A 끝 높이에서 시작하는 리턴 계단으로 |
 | 47 | fix_stair_outline_dims | 계단 외곽 박스 슬래브까지, 오프셋 단면 세로 치수, 짧은 치수 겹침 |
+| 49 | apply_beam_form_detail | 보 단면에 거푸집 상세 (유로폼 / 플랫타이 / 버팀목 / 합판 / 장선 / 84각관 / 가새) |
 | 48 | apply_case_3_picker | 탭3 '케이스' 칸에서 케이스 선택 (section_case_flags), 계단실/하부경사/상부경사 체크박스 숨김 |
 
 ## 이번 세션의 주요 결정 (사용자)
