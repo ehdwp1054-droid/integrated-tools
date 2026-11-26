@@ -130,7 +130,7 @@ PATCHES = [
     ("apply_beam_form_ply_ext.py",    "BEAM_FORM_PLY_EXT"),
     ("apply_beam_form_slope_clip.py", "def xclip_block_poly("),
     ("fix_xclip_deferred.py",         "def xclip_flush("),
-    ("fix_stair_beam_bb_joist.py",    "is_deck=False,no_rect=False,joist=None):"),
+    ("fix_stair_beam_bb_joist.py",    "joist=True)       # A-A / B-B 둘 다 X 방향 단면"),
     ("apply_beam_form_deck.py",       "BEAM_FORM_DECK"),
     ("apply_joist_spacing_input.py",  "def joist_sp_apply("),
     ("apply_slab_lr_thickness.py",    "def slab_lr_parse("),

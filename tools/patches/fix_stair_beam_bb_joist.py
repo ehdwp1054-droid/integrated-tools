@@ -27,7 +27,7 @@ import datetime
 import py_compile
 
 TARGET = "integrated.py"
-GUARD = "is_deck=False,no_rect=False,joist=None):"
+GUARD = "joist=True)       # A-A / B-B 둘 다 X 방향 단면"   # (선언 줄은 패치 61 이 바꾸므로 호출 줄로 확인)
 NEED = "def xclip_flush("
 ENCODINGS = ("utf-8", "cp949")
 
