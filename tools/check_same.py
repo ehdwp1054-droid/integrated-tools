@@ -76,6 +76,7 @@ KNOWN = {
         "05bae2a41c6bcf39": u"패치 1~57 적용 (마지막: fix_xclip_deferred)",
         "d85ff295ec42ecfb": u"패치 1~58 적용 (마지막: fix_stair_beam_bb_joist)",
         "730715764aa53161": u"패치 1~59 적용 (마지막: apply_beam_form_deck)",
+        "dc11c90d82d4e561": u"패치 1~60 적용 (마지막: apply_joist_spacing_input)",
     },
 }
 
@@ -130,6 +131,7 @@ PATCHES = [
     ("fix_xclip_deferred.py",         "def xclip_flush("),
     ("fix_stair_beam_bb_joist.py",    "is_deck=False,no_rect=False,joist=None):"),
     ("apply_beam_form_deck.py",       "BEAM_FORM_DECK"),
+    ("apply_joist_spacing_input.py",  "def joist_sp_apply("),
 ]
 
 
