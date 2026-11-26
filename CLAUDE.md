@@ -28,9 +28,10 @@ ZWCAD 에 평면 / 단면(A-A, B-B, C-C) 도면을 그리고 → MIDAS MGT 파�
   6. 마지막에 `input("계속하려면 Enter")` (더블클릭 실행 대비)
 - 패치마다 `tools/check_same.py` 의 단계 해시 표에 새 단계를 등록한다.
 - 답변 형식: **전제 → 해결 단계 → 결과 → 검증 → 근거** 순서로 간결하게.
-- **패치가 나올 때마다 반드시 다운로드 카드로 보낸다** (사용자 지정, 매번): 새 패치 스크립트,
-  그 패치까지 적용한 `integrated.py` 완성본, 갱신한 `tools/check_same.py` 를 채팅에 파일 첨부
-  (SendUserFile, display=attach)로 보낸다. GitHub 에 올리는 것과 별도. 회사 PC 는 OfficeKeeper 로 업로드가 막힌다.
+- **패치가 나올 때마다 반드시 다운로드 카드로 보낸다** (사용자 지정, 매번): 새 패치 스크립트와
+  갱신한 `tools/check_same.py` 두 개만 채팅에 파일 첨부(SendUserFile, display=attach)로 보낸다.
+  `integrated.py` 완성본은 보내지 않는다 (사용자가 요청할 때만). GitHub 에 올리는 것과 별도.
+  회사 PC 는 OfficeKeeper 로 업로드가 막힌다.
 
 ## 4. 보안
 - 원본 `integrated.py` 에 Anthropic API 키가 하드코딩돼 있던 적이 있다.
