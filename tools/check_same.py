@@ -66,6 +66,7 @@ KNOWN = {
         "a0bcde4b77a8ab9c": u"패치 1~47 적용 (마지막: fix_stair_outline_dims)",
         "d081ffba87ed7d3e": u"패치 1~48 적용 (마지막: apply_case_3_picker)",
         "cf4a9da5194ee9d4": u"패치 1~49 적용 (마지막: apply_beam_form_detail)",
+        "90a68655bd41345b": u"패치 1~50 적용 (마지막: apply_beam_form_blocks)",
     },
 }
 
@@ -110,6 +111,7 @@ PATCHES = [
     ("fix_upslope_free_odd.py",       "# 도면과 같은 '어긋남 한 단' 포함"),
     ("apply_case_3_picker.py",        "def _make_case_pick("),
     ("apply_beam_form_detail.py",     "def draw_beam_form_detail("),
+    ("apply_beam_form_blocks.py",     "BEAM_FORM_EURO_L"),
 ]
 
 

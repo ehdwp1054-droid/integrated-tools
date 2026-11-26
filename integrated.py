@@ -1556,9 +1556,9 @@ def calc_v_coords(jack, n_p17, upper, top):
 # ============================================================
 # ZWCAD 함수들 (기존과 동일)
 # ============================================================
-def insert_block(ms, name, x, y, z=0.0, scale=1.0, rotation=0.0):
+def insert_block(ms, name, x, y, z=0.0, scale=1.0, rotation=0.0, yscale=None):
     pt = win32com.client.VARIANT(pythoncom.VT_ARRAY|pythoncom.VT_R8,[float(x),float(y),float(z)])
-    try: ms.InsertBlock(pt, name, scale, scale, scale, rotation)
+    try: ms.InsertBlock(pt, name, scale, (scale if yscale is None else yscale), scale, rotation)
     except Exception as e: print("블록 오류 [{0}]: {1}".format(name,str(e)))
 
 def get_h_block_name_plan(spacing, direction):
@@ -1728,7 +1728,7 @@ def wall_tie_geom_add(face, x, y, z, dx, dy):
                            float(dx), float(dy)))
 
 
-def draw_wall_pline(ms, pts, closed=False):
+def draw_wall_pline(ms, pts, closed=False, width=None, color=None):
     # 폭 WALL_TIE_WIDTH, 색 WALL_TIE_COLOR 폴리선 하나. 블럭 아님.
     flat = []
     for _x, _y in pts:
@@ -1740,11 +1740,12 @@ def draw_wall_pline(ms, pts, closed=False):
         print(u"벽연결재 선 오류: {0}".format(e))
         return None
     try:
-        pl.ConstantWidth = WALL_TIE_WIDTH
+        pl.ConstantWidth = WALL_TIE_WIDTH if width is None else width
     except Exception:
         for _k in range(len(pts) - 1):
             try:
-                pl.SetWidth(_k, WALL_TIE_WIDTH, WALL_TIE_WIDTH)
+                _w = WALL_TIE_WIDTH if width is None else width
+                pl.SetWidth(_k, _w, _w)
             except Exception:
                 pass
     if closed:
@@ -1753,7 +1754,7 @@ def draw_wall_pline(ms, pts, closed=False):
         except Exception:
             pass
     try:
-        pl.Color = WALL_TIE_COLOR
+        pl.Color = WALL_TIE_COLOR if color is None else color
     except Exception as e:
         print(u"벽연결재 색 지정 오류: {0}".format(e))
     return pl
@@ -5320,6 +5321,11 @@ def draw_beam_connect(ms,sec_ox,oy,sec_beam,last_left_x,first_right_x,beam_gap,u
 # ============================================================
 BEAM_FORM_DETAIL    = True    # False 면 예전처럼 보 외곽만
 BEAM_FORM_EURO_T    = 63.5    # 유로폼 두께
+BEAM_FORM_EURO_L    = u"폼L"  # 왼쪽 유로폼 블록 (폭 63.5, 높이 1200, 삽입점 = 좌측 하단)
+BEAM_FORM_EURO_R    = u"폼R"  # 오른쪽 유로폼 블록 (같은 크기, 삽입점 = 좌측 하단)
+BEAM_FORM_EURO_H    = 1200.0  # 유로폼 블록 높이 -> 세로 배율로 거푸집 높이에 맞춘다
+BEAM_FORM_TIE_COLOR = 2       # 플랫타이 가운데 선 색 (노랑)
+BEAM_FORM_TIE_WIDTH = 2.45    # 플랫타이 가운데 선 전역폭
 BEAM_FORM_PLY_T     = 12.0    # 보 하부 합판
 BEAM_FORM_JOIST     = 50.0    # 장선 50x50 (js50 블록, 삽입점 = 아래 가운데)
 BEAM_FORM_JOIST_SP  = 120.0   # 장선 간격
@@ -5381,10 +5387,9 @@ def draw_beam_form_detail(ms, xl, xr, yb, ytl, ytr=None):
     y_pipe = y_ply - BEAM_FORM_JOIST                # 장선 밑 = 각관 위
     for x, sg, yt in ((xl, -1.0, ytl), (xr, 1.0, ytr)):
         xo = x + sg * e
-        # 유로폼 (안쪽 면은 보 옆면 선)
-        draw_line(ms, xo, yb, xo, yt)
-        draw_line(ms, x, yb, xo, yb)
-        draw_line(ms, x, yt, xo, yt)
+        # 유로폼 블록: 좌측 하단 기준, 높이는 세로 배율로 (보높이 - 슬래브두께)
+        insert_block(ms, BEAM_FORM_EURO_L if sg < 0 else BEAM_FORM_EURO_R,
+                     min(x, xo), yb, yscale=(yt - yb) / BEAM_FORM_EURO_H)
         # 버팀목
         insert_block(ms, BEAM_FORM_STRUT, xo + sg * s / 2.0, yb)
         # 가새: 발끝은 각관 끝, 윗단은 유로폼 바깥면
@@ -5411,8 +5416,10 @@ def draw_beam_form_detail(ms, xl, xr, yb, ytl, ytr=None):
     h = BEAM_FORM_TIE_T / 2.0
     for lv in ties:
         y = yb + lv
-        for dy in (-h, 0.0, h):
+        for dy in (-h, h):
             draw_line(ms, xl - e, y + dy, xr + e, y + dy)
+        draw_wall_pline(ms, [(xl - e, y), (xr + e, y)],
+                        width=BEAM_FORM_TIE_WIDTH, color=BEAM_FORM_TIE_COLOR)
         insert_block(ms, BEAM_FORM_TIE_BLK, xl - e / 2.0, y)
         insert_block(ms, BEAM_FORM_TIE_BLK, xr + e / 2.0, y)
     return {"ties": len(ties), "joists": len(js)}
