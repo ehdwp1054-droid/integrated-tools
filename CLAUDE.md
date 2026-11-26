@@ -7,7 +7,7 @@
 시스템 동바리 설계 자동화. ZWCAD 도면을 읽어(COM) 배치를 계산하고 →
 ZWCAD 에 평면 / 단면(A-A, B-B, C-C) 도면을 그리고 → MIDAS MGT 파일을 만들고 →
 엑셀 구조검토서를 VBS/VBA 로 채운다. tkinter GUI (ZWCAD 2018 스타일).
-현재 기준: **패치 1~56 적용본** (`integrated.py`, 약 14,900줄). 단계 확인은 `tools/check_same.py`.
+현재 기준: **패치 1~57 적용본** (`integrated.py`, 약 14,900줄). 단계 확인은 `tools/check_same.py`.
 
 ## 2. 실행 환경 (반드시 지킬 것)
 - **Windows 7 + Python 3.4 호환**: f-string 금지, `str.format()` 사용. 3.5+ 문법(타입힌트, `async`, `**` 언패킹 확장 등) 금지.
@@ -72,6 +72,8 @@ ZWCAD 에 평면 / 단면(A-A, B-B, C-C) 도면을 그리고 → MIDAS MGT 파�
   가새 윗단 = 플랫타이 1단 + 150 (1단뿐이어도 450, 플랫타이 없으면 600, 낮으면 슬래브 하단), 윗단 X 는 보 옆면 선에서 시작.
   패치 56: 상부경사+보(ytl != ytr)는 슬래브 하단 = 보 양면을 잇는 직선. 유로폼 윗단을 그 경사 따라 사다리꼴 XCLIP(_P 다각형),
   쌓는 장수는 바깥/안쪽 중 높은 쪽 기준, 1200 윗단을 가로지르면 오각형. 수평 단면은 사각 XCLIP 그대로.
+  패치 57: XCLIP(SendCommand) 은 그리는 도중 보내지 않는다 — 모아 두었다가 모든 단면 + Regen 뒤 ZWCAD 마지막 호출로 한 번에
+  (xclip_flush). 그리는 중 SendCommand 는 COM 호출과 엉켜 멈출 수 있다. 앞으로 SendCommand 를 쓰는 기능도 같은 방식.
 
 ## 7. 코드 지도 (패치 47 기준 줄 번호, 대략)
 | 영역 | 함수 |
