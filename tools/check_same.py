@@ -74,6 +74,7 @@ KNOWN = {
         "ac2cf3063adbfca3": u"패치 1~55 적용 (마지막: apply_beam_form_ply_ext)",
         "d9ee9c1dcf8f3a7b": u"패치 1~56 적용 (마지막: apply_beam_form_slope_clip)",
         "05bae2a41c6bcf39": u"패치 1~57 적용 (마지막: fix_xclip_deferred)",
+        "d85ff295ec42ecfb": u"패치 1~58 적용 (마지막: fix_stair_beam_bb_joist)",
     },
 }
 
@@ -126,6 +127,7 @@ PATCHES = [
     ("apply_beam_form_ply_ext.py",    "BEAM_FORM_PLY_EXT"),
     ("apply_beam_form_slope_clip.py", "def xclip_block_poly("),
     ("fix_xclip_deferred.py",         "def xclip_flush("),
+    ("fix_stair_beam_bb_joist.py",    "is_deck=False,no_rect=False,joist=None):"),
 ]
 
 
