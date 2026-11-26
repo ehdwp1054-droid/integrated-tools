@@ -43,6 +43,7 @@ claude.ai 대화에서 진행한 내용 요약. 다음 작업자(Claude Code)가
 | 58 | fix_stair_beam_bb_joist | 계단실+보 B-B 에 슬래브 장선(js50) 빠짐 → draw_section_outline(joist=) 추가, 계단실+보는 A-A/B-B 둘 다 장선 |
 | 59 | apply_beam_form_deck | 데크(데크+RC보 / 하부경사+데크) 보에도 보 거푸집 상세 (BEAM_FORM_DECK). MGT 불변 |
 | 60 | apply_joist_spacing_input | 탭3 3행 끝 [장선(슬래브)] [장선(보)] 단면별 입력 (기본 180/120, 빈칸·50~1000 밖은 기본). 180 박힌 6곳 → SLAB_JOIST_SP |
+| 61 | apply_slab_lr_thickness | 좌우 슬래브 두께 다름(상단 같음, 하단 100 이내): 탭3 [슬래브 좌/우], 단면읽기 자동, 일반 보 A-A 각자 두께 + 세 곳 공통 잭. 엑셀/MGT/B-B 는 두꺼운 쪽 |
 | 49 | apply_beam_form_detail | 보 단면에 거푸집 상세 (유로폼 / 플랫타이 / 버팀목 / 합판 / 장선 / 84각관 / 가새) |
 | 48 | apply_case_3_picker | 탭3 '케이스' 칸에서 케이스 선택 (section_case_flags), 계단실/하부경사/상부경사 체크박스 숨김 |
 
