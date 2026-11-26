@@ -38,6 +38,7 @@ claude.ai 대화에서 진행한 내용 요약. 다음 작업자(Claude Code)가
 | 53 | fix_stair_two_flights | 왕복 계단 2개를 한 번에 선택하면 위 계단만 읽혀 층고가 계단참 기준(4350)으로 나오던 것 → 두 계단 A-A/B-B 둘 다 읽기, 층고 = 최저 바닥 기준(5712.5) |
 | 54 | fix_cancel_no_rerun | [적용] 뒤 취소 / 창 X 로 닫으면 result ok=True 가 남아 main 이 run_all 을 한 번 더 돌리던 것 → 취소·X 는 ok=False 로 닫기 |
 | 55 | apply_beam_form_ply_ext | 보 하부 12 합판 양쪽 35 더 내밈 (버팀목 바깥 + 35, 보 옆면에서 148.5) |
+| 56 | apply_beam_form_slope_clip | 상부경사+보: 유로폼 윗단을 슬래브 경사 따라 사다리꼴 XCLIP(다각형) + 같은 모양 색 4 폴리선. 수평 단면은 그대로 |
 | 49 | apply_beam_form_detail | 보 단면에 거푸집 상세 (유로폼 / 플랫타이 / 버팀목 / 합판 / 장선 / 84각관 / 가새) |
 | 48 | apply_case_3_picker | 탭3 '케이스' 칸에서 케이스 선택 (section_case_flags), 계단실/하부경사/상부경사 체크박스 숨김 |
 
