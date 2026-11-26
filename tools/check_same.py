@@ -71,6 +71,7 @@ KNOWN = {
         "05458a8261e894bb": u"패치 1~52 적용 (마지막: apply_beam_form_clip2)",
         "9243aa7fee299038": u"패치 1~53 적용 (마지막: fix_stair_two_flights)",
         "2848344656598931": u"패치 1~54 적용 (마지막: fix_cancel_no_rerun)",
+        "ac2cf3063adbfca3": u"패치 1~55 적용 (마지막: apply_beam_form_ply_ext)",
     },
 }
 
@@ -120,6 +121,7 @@ PATCHES = [
     ("apply_beam_form_clip2.py",      "BEAM_FORM_CLIP_PL_COLOR"),
     ("fix_stair_two_flights.py",      "def find_stair_flights("),
     ("fix_cancel_no_rerun.py",        "# 취소 / 창 X: [적용] 이 남긴 ok 를 지운다"),
+    ("apply_beam_form_ply_ext.py",    "BEAM_FORM_PLY_EXT"),
 ]
 
 
