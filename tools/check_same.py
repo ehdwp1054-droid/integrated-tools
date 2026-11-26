@@ -68,6 +68,7 @@ KNOWN = {
         "cf4a9da5194ee9d4": u"패치 1~49 적용 (마지막: apply_beam_form_detail)",
         "90a68655bd41345b": u"패치 1~50 적용 (마지막: apply_beam_form_blocks)",
         "502e9f2199c76f0f": u"패치 1~51 적용 (마지막: apply_beam_form_clip)",
+        "05458a8261e894bb": u"패치 1~52 적용 (마지막: apply_beam_form_clip2)",
     },
 }
 
@@ -114,6 +115,7 @@ PATCHES = [
     ("apply_beam_form_detail.py",     "def draw_beam_form_detail("),
     ("apply_beam_form_blocks.py",     "BEAM_FORM_EURO_L"),
     ("apply_beam_form_clip.py",       "BEAM_FORM_EURO_CLIP"),
+    ("apply_beam_form_clip2.py",      "BEAM_FORM_CLIP_PL_COLOR"),
 ]
 
 
