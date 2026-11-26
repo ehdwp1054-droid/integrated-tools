@@ -64,6 +64,7 @@ KNOWN = {
         "6e3cba07f02e8e53": u"패치 1~45 적용 (마지막: fix_stair_y_fallback)",
         "ee0fc6b847350ff2": u"패치 1~46 적용 (마지막: fix_stair_bb_rise)",
         "a0bcde4b77a8ab9c": u"패치 1~47 적용 (마지막: fix_stair_outline_dims)",
+        "d081ffba87ed7d3e": u"패치 1~48 적용 (마지막: apply_case_3_picker)",
     },
 }
 
@@ -106,6 +107,7 @@ PATCHES = [
     ("apply_ui_3_modelspace.py",      "def cad_modelspace("),
     ("fix_ui_cad_cursor.py",          "def cad_cursor_file("),
     ("fix_upslope_free_odd.py",       "# 도면과 같은 '어긋남 한 단' 포함"),
+    ("apply_case_3_picker.py",        "def _make_case_pick("),
 ]
 
 

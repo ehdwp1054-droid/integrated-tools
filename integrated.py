@@ -12513,6 +12513,10 @@ def show_integrated_dialog(total_qty, bigo_list, title="", on_apply=None):
               foreground=[('selected', "#ffffff")],
               font=[('selected', ('\ub9d1\uc740 \uace0\ub515',9,'bold'))])
     style.configure('TFrame', background=DK_BG2)
+    style.configure('TCombobox', fieldbackground=DK_BG3, background=DK_BG3,
+                    foreground=DK_GREEN, arrowcolor=DK_FG)
+    style.map('TCombobox', fieldbackground=[('readonly', DK_BG3)],
+              foreground=[('readonly', DK_GREEN)])
 
     # ── UI 1단계: ZWCAD 화면 구성 (메뉴바 / 툴바 / 명령창 / 상태바) ──
     # 실행 함수들은 맨 아래에서 정의되므로 이름표(_ui_cmd)로 나중에 연결한다.
@@ -13293,8 +13297,8 @@ def show_integrated_dialog(total_qty, bigo_list, title="", on_apply=None):
             return toggle
         _ups_toggle = _make_ups_toggle(_ups["on"], stair_v, slope_v,
                                        [ups_drop_e, ups_dir_e])
-        dark_check(tab3, variable=_ups["on"], command=_ups_toggle).grid(
-            row=_r3, column=0, padx=3, pady=2)
+        ups_cb = dark_check(tab3, variable=_ups["on"], command=_ups_toggle)
+        ups_cb.grid(row=_r3, column=0, padx=3, pady=2)
         ups_drop_e.grid(row=_r3, column=1, padx=3, pady=2)
         ups_dir_e.grid(row=_r3, column=2, padx=3, pady=2)
 
@@ -13404,10 +13408,9 @@ def show_integrated_dialog(total_qty, bigo_list, title="", on_apply=None):
         _case_v = tk.StringVar(value=u"-")
         dark_label(tab3, text=u"케이스").grid(row=_rh3, column=9, columnspan=3,
                                              padx=3, pady=2)
-        tk.Label(tab3, textvariable=_case_v, width=16, bg=DK_BG3, fg=DK_GREEN,
-                 font=(u"맑은 고딕", 9, "bold"), relief=tk.FLAT, bd=1,
-                 anchor="w").grid(row=_r3, column=9, columnspan=3, padx=3,
-                                  pady=2, sticky="w")
+        _case_cb = ttk.Combobox(tab3, textvariable=_case_v, width=14, state="readonly",
+                                values=[_n for _k, _n in SECTION_CASES])
+        _case_cb.grid(row=_r3, column=9, columnspan=3, padx=3, pady=2, sticky="w")
 
         def _make_case_sync(_i, _has, _deck, _st, _sl, _up, _cv):
             def sync(*a):
@@ -13427,6 +13430,29 @@ def show_integrated_dialog(total_qty, bigo_list, title="", on_apply=None):
         for _tv in (has_v, bv, stair_v, slope_v, _ups["on"]):
             _tv.trace_add("write", _case_sync)
         _case_sync()
+
+        def _make_case_pick(_i, _cv, _has, _deck, _st, _sl, _up, _sbb, _ls, _sync):
+            def pick(*a):
+                _k = dict((_n, _c) for _c, _n in SECTION_CASES).get(_cv.get())
+                if _k is None:
+                    return
+                if _k == "sb":           # 계단실+보는 창에서 읽고 적용해야 켜진다
+                    _sbb.invoke()
+                    _sync()
+                    return
+                sb_boxes[_i]["on"] = False
+                f = section_case_flags(_k)
+                # 끄는 것 먼저 (켜는 쪽 trace 가 다른 체크를 끄므로)
+                for _v, _on in sorted(((_st, f["stair_mode"]), (_sl, f["slope_mode"]),
+                                       (_up, f["upslope_mode"]), (_deck, f["is_deck"]),
+                                       (_has, f["has_beam"])), key=lambda t: t[1]):
+                    if bool(_v.get()) != _on:
+                        _v.set(_on)
+                _ls.set(_ls.get())       # 탭3 상태색 다시 판정
+                _sync()
+            return pick
+        _case_cb.bind("<<ComboboxSelected>>", _make_case_pick(
+            i, _case_v, has_v, bv, stair_v, slope_v, _ups["on"], sb_btn, ls_v, _case_sync))
 
         def _make_case_poll(_w, _f):
             def poll():          # 계단실+보 창은 체크 변수가 없어 가끔 다시 본다
@@ -13523,6 +13549,17 @@ def show_integrated_dialog(total_qty, bigo_list, title="", on_apply=None):
                 except Exception:
                     pass
                 _hb.grid_remove()       # 기능은 단면읽기가 대신 (숨겨도 invoke 됨)
+            # 케이스는 '케이스' 칸에서 고른다 (체크 변수는 그대로 쓴다)
+            for _cb, _r, _c, _t in ((stair_cb, _rh2, 3, u"계단실"),
+                                    (slope_cb, _rh2, 11, u"하부경사"),
+                                    (ups_cb, _rh3, 0, u"상부경사")):
+                for _hw in tab3.grid_slaves(row=_r, column=_c):
+                    try:
+                        if _hw.cget("text") == _t:
+                            _hw.grid_remove()
+                    except Exception:
+                        pass
+                _cb.grid_remove()
 
         # 역방향 배타: 계단실/하부경사를 켜면 상부경사를 끈다.
         # (끄는 쪽만 보므로 서로 되먹임하지 않는다)
