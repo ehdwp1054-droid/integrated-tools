@@ -78,6 +78,7 @@ KNOWN = {
         "730715764aa53161": u"패치 1~59 적용 (마지막: apply_beam_form_deck)",
         "dc11c90d82d4e561": u"패치 1~60 적용 (마지막: apply_joist_spacing_input)",
         "c9a764800e9d17fe": u"패치 1~61 적용 (마지막: apply_slab_lr_thickness)",
+        "0d7dcf566da0a4b5": u"패치 1~62 적용 (마지막: apply_deck_ss_and_thick_dims)",
     },
 }
 
@@ -134,6 +135,7 @@ PATCHES = [
     ("apply_beam_form_deck.py",       "BEAM_FORM_DECK"),
     ("apply_joist_spacing_input.py",  "def joist_sp_apply("),
     ("apply_slab_lr_thickness.py",    "def slab_lr_parse("),
+    ("apply_deck_ss_and_thick_dims.py", "def draw_section_ss_blocks_deck("),
 ]
 
 

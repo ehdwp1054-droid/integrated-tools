@@ -7,7 +7,7 @@
 시스템 동바리 설계 자동화. ZWCAD 도면을 읽어(COM) 배치를 계산하고 →
 ZWCAD 에 평면 / 단면(A-A, B-B, C-C) 도면을 그리고 → MIDAS MGT 파일을 만들고 →
 엑셀 구조검토서를 VBS/VBA 로 채운다. tkinter GUI (ZWCAD 2018 스타일).
-현재 기준: **패치 1~61 적용본** (`integrated.py`, 약 14,900줄). 단계 확인은 `tools/check_same.py`.
+현재 기준: **패치 1~62 적용본** (`integrated.py`, 약 14,900줄). 단계 확인은 `tools/check_same.py`.
 
 ## 2. 실행 환경 (반드시 지킬 것)
 - **Windows 7 + Python 3.4 호환**: f-string 금지, `str.format()` 사용. 3.5+ 문법(타입힌트, `async`, `**` 언패킹 확장 등) 금지.
@@ -66,6 +66,9 @@ ZWCAD 에 평면 / 단면(A-A, B-B, C-C) 도면을 그리고 → MIDAS MGT 파�
 - 좌우 슬래브 두께 다름 (패치 61, 사용자 확정): 상단 같음 / 하단만 100 이내 차이. 탭1 슬래브 = 두꺼운 쪽 (엑셀 / MGT / B-B 가 씀),
   탭3 [슬래브 좌/우] "좌/우". 일반 보 A-A 만 각자 두께로 그리고 잭은 좌 / 보 / 우 공통(calc_section_triple),
   얇은 쪽은 유헤드 / 상부재로 흡수. 보 거푸집은 step(계단) - 좌우 각자 사각 XCLIP. 데크 / 경사 / 계단실은 아직 한 값.
+  A-A 수직 치수 / 층고선은 두꺼운 쪽 (오른쪽이 두꺼우면 단면 오른쪽, draw_dims_section side="R") (패치 62).
+- 상세표시 데크 A-A (패치 62, 사용자 지정): 일반 보 ssd 자리 = ssa, sse 자리 = ssd, ssf 자리 = sse,
+  ssb = 좌측 확장 칸 맨 위 가새, ssc = 좌측 확장 수직재 잭. 데크+RC보 / 하부경사+데크 같음. B-B 는 일반 규칙.
 - 슬래브 장선(js50) 블록은 X 방향 단면에만 (일반은 A-A 만). 계단실+보는 A-A / B-B 둘 다 X 방향이라 둘 다 (패치 58).
 - 장선 간격: 탭3 3행 끝 [장선(슬래브)] 기본 180 (`SLAB_JOIST_SP`), [장선(보)] 기본 120 (`BEAM_FORM_JOIST_SP`). 단면마다
   draw_dongbari 첫머리 joist_sp_apply(db) 로 정한다 (패치 60). 장선 간격에 180 / 120 을 직접 쓰지 말 것.
