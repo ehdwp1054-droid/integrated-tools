@@ -82,6 +82,7 @@ KNOWN = {
         "a85dfc3f6401bcec": u"패치 1~63 적용 (마지막: fix_stair_mid_slab_autoread)",
         "61c3418bb78178ba": u"패치 1~64 적용 (마지막: fix_stair_two_landings)",
         "538f900981a3b54a": u"패치 1~65 적용 (마지막: apply_stair_cc_default_high)",
+        "4d8aa745fefaa33b": u"패치 1~66 적용 (마지막: apply_excel_copy_to_mgt)",
     },
 }
 
@@ -142,6 +143,7 @@ PATCHES = [
     ("fix_stair_mid_slab_autoread.py", "def stair_mid_slab_lines("),
     ("fix_stair_two_landings.py",     "# 계단참을 두 줄(한 단 차이)로 그린 도면"),
     ("apply_stair_cc_default_high.py", "# C-C 절단 위치: 기본 H (패치 65)"),
+    ("apply_excel_copy_to_mgt.py",    "def excel_copy_to_mgt("),
 ]
 
 

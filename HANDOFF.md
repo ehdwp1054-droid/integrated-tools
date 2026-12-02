@@ -48,6 +48,7 @@ claude.ai 대화에서 진행한 내용 요약. 다음 작업자(Claude Code)가
 | 63 | fix_stair_mid_slab_autoread | 단면읽기 자동 판별(계단)이 사슬 선만 넘겨 중간 슬래브(계단참) 가 빠지던 것 → 계단마다 참 선을 붙여 넘김 (예전 A-A/B-B 읽기와 같은 obst 인식) |
 | 64 | fix_stair_two_landings | 왕복 계단의 참이 한 단 차이 두 줄(-145117/-144934)로 그려지면 계단 1개로 판정 -> B-B 가 리턴 계단 가정(한 단 낮고 참이 반대쪽)으로 그려지던 것 → 겹치는 참 두 줄도 같은 참으로 보고 A-A/B-B 둘 다 읽음 |
 | 65 | apply_stair_cc_default_high | 계단실 탭3 [C-C위치] 기본값 빈칸(계단참 중앙) → H (동바리 최고 지점). 빈칸으로 지우면 예전 동작 |
+| 66 | apply_excel_copy_to_mgt | 엑셀 기입이 끝난 파일을 MGT 폴더(danmyun_N.txt 와 같은 곳)에 같은 이름으로 복사, 완료 창에 사본 경로 표시 |
 | 49 | apply_beam_form_detail | 보 단면에 거푸집 상세 (유로폼 / 플랫타이 / 버팀목 / 합판 / 장선 / 84각관 / 가새) |
 | 48 | apply_case_3_picker | 탭3 '케이스' 칸에서 케이스 선택 (section_case_flags), 계단실/하부경사/상부경사 체크박스 숨김 |
 

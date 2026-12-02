@@ -7,11 +7,12 @@
 시스템 동바리 설계 자동화. ZWCAD 도면을 읽어(COM) 배치를 계산하고 →
 ZWCAD 에 평면 / 단면(A-A, B-B, C-C) 도면을 그리고 → MIDAS MGT 파일을 만들고 →
 엑셀 구조검토서를 VBS/VBA 로 채운다. tkinter GUI (ZWCAD 2018 스타일).
-현재 기준: **패치 1~65 적용본** (`integrated.py`, 약 14,900줄). 단계 확인은 `tools/check_same.py`.
+현재 기준: **패치 1~66 적용본** (`integrated.py`, 약 14,900줄). 단계 확인은 `tools/check_same.py`.
 
 ## 2. 실행 환경 (반드시 지킬 것)
 - **Windows 7 + Python 3.4 호환**: f-string 금지, `str.format()` 사용. 3.5+ 문법(타입힌트, `async`, `**` 언패킹 확장 등) 금지.
 - ZWCAD COM(`win32com`, `pythoncom`), 엑셀은 VBS(`cscript`) 경유. MIDAS 는 Civil 2009 (Open API 없음, VM 에서 실행) → MGT 파일만 생성.
+- 실행(run_all) 때 엑셀 기입이 끝나면 그 파일을 MGT 폴더에 같은 이름으로 복사 (덮어씀, 실패해도 진행) (패치 66).
 - 콘솔 창 숨김 + 출력은 `logs/console_*.txt` 로 (패치 32). 외부 프로세스 호출엔 `_NO_WINDOW` creationflags.
 - LISP 파일을 만들면 항상 **ANSI(CP949)** 로 저장.
 
