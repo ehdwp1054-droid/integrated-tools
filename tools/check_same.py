@@ -80,6 +80,7 @@ KNOWN = {
         "c9a764800e9d17fe": u"패치 1~61 적용 (마지막: apply_slab_lr_thickness)",
         "0d7dcf566da0a4b5": u"패치 1~62 적용 (마지막: apply_deck_ss_and_thick_dims)",
         "a85dfc3f6401bcec": u"패치 1~63 적용 (마지막: fix_stair_mid_slab_autoread)",
+        "61c3418bb78178ba": u"패치 1~64 적용 (마지막: fix_stair_two_landings)",
     },
 }
 
@@ -138,6 +139,7 @@ PATCHES = [
     ("apply_slab_lr_thickness.py",    "def slab_lr_parse("),
     ("apply_deck_ss_and_thick_dims.py", "def draw_section_ss_blocks_deck("),
     ("fix_stair_mid_slab_autoread.py", "def stair_mid_slab_lines("),
+    ("fix_stair_two_landings.py",     "# 계단참을 두 줄(한 단 차이)로 그린 도면"),
 ]
 
 

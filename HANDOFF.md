@@ -46,6 +46,7 @@ claude.ai 대화에서 진행한 내용 요약. 다음 작업자(Claude Code)가
 | 61 | apply_slab_lr_thickness | 좌우 슬래브 두께 다름(상단 같음, 하단 100 이내): 탭3 [슬래브 좌/우], 단면읽기 자동, 일반 보 A-A 각자 두께 + 세 곳 공통 잭. 엑셀/MGT/B-B 는 두꺼운 쪽 |
 | 62 | apply_deck_ss_and_thick_dims | 데크 A-A 상세표시 (ssd 자리 ssa / sse 자리 ssd / ssf 자리 sse, ssb·ssc 좌측 확장), 좌우 슬래브 다르면 A-A 수직 치수를 두꺼운 쪽(오른쪽이면 오른쪽) |
 | 63 | fix_stair_mid_slab_autoread | 단면읽기 자동 판별(계단)이 사슬 선만 넘겨 중간 슬래브(계단참) 가 빠지던 것 → 계단마다 참 선을 붙여 넘김 (예전 A-A/B-B 읽기와 같은 obst 인식) |
+| 64 | fix_stair_two_landings | 왕복 계단의 참이 한 단 차이 두 줄(-145117/-144934)로 그려지면 계단 1개로 판정 -> B-B 가 리턴 계단 가정(한 단 낮고 참이 반대쪽)으로 그려지던 것 → 겹치는 참 두 줄도 같은 참으로 보고 A-A/B-B 둘 다 읽음 |
 | 49 | apply_beam_form_detail | 보 단면에 거푸집 상세 (유로폼 / 플랫타이 / 버팀목 / 합판 / 장선 / 84각관 / 가새) |
 | 48 | apply_case_3_picker | 탭3 '케이스' 칸에서 케이스 선택 (section_case_flags), 계단실/하부경사/상부경사 체크박스 숨김 |
 
