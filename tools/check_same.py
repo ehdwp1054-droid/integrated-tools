@@ -83,6 +83,7 @@ KNOWN = {
         "61c3418bb78178ba": u"패치 1~64 적용 (마지막: fix_stair_two_landings)",
         "538f900981a3b54a": u"패치 1~65 적용 (마지막: apply_stair_cc_default_high)",
         "4d8aa745fefaa33b": u"패치 1~66 적용 (마지막: apply_excel_copy_to_mgt)",
+        "f700c8cfe3226060": u"패치 1~67 적용 (마지막: fix_slope_beam_height_read)",
     },
 }
 
@@ -144,6 +145,7 @@ PATCHES = [
     ("fix_stair_two_landings.py",     "# 계단참을 두 줄(한 단 차이)로 그린 도면"),
     ("apply_stair_cc_default_high.py", "# C-C 절단 위치: 기본 H (패치 65)"),
     ("apply_excel_copy_to_mgt.py",    "def excel_copy_to_mgt("),
+    ("fix_slope_beam_height_read.py", "# 보 하단 = 보 폭 구간 안의 수평선 (패치 67)"),
 ]
 
 
