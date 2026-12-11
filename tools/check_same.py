@@ -85,6 +85,7 @@ KNOWN = {
         "4d8aa745fefaa33b": u"패치 1~66 적용 (마지막: apply_excel_copy_to_mgt)",
         "f700c8cfe3226060": u"패치 1~67 적용 (마지막: fix_slope_beam_height_read)",
         "4f0dfbf17d78f214": u"패치 1~68 적용 (마지막: apply_beam_side_spacing_input)",
+        "aad49a0181b3b3a0": u"패치 1~69 적용 (마지막: apply_wall_tie_color6)",
     },
 }
 
@@ -148,6 +149,7 @@ PATCHES = [
     ("apply_excel_copy_to_mgt.py",    "def excel_copy_to_mgt("),
     ("fix_slope_beam_height_read.py", "# 보 하단 = 보 폭 구간 안의 수평선 (패치 67)"),
     ("apply_beam_side_spacing_input.py", "def beam_sp_parse("),
+    ("apply_wall_tie_color6.py", "WALL_TIE_COLOR  = 6          # 도면 색(ACI) (패치 69)"),
 ]
 
 

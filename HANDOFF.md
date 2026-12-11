@@ -51,6 +51,7 @@ claude.ai 대화에서 진행한 내용 요약. 다음 작업자(Claude Code)가
 | 66 | apply_excel_copy_to_mgt | 엑셀 기입이 끝난 파일을 MGT 폴더(danmyun_N.txt 와 같은 곳)에 같은 이름으로 복사, 완료 창에 사본 경로 표시 |
 | 67 | fix_slope_beam_height_read | 경사+보 단면읽기에서 보 옆면 선이 슬래브 하단 5.6 아래서 시작하면 그 끝점이 보 하단으로 잡혀 보 높이 215.6(실제 1900) → 보 폭 구간 안 수평선으로 보 하단 판정 |
 | 68 | apply_beam_side_spacing_input | 탭3 [X간격 좌/우] 입력: 보 옆 X 간격을 사용자가 지정 (예 `/914,609` = 좌 자동, 우 914+609). 빈칸 = 예전 자동 그대로. 일반 보 / 하부경사+보 / 상부경사+보의 도면·MGT·엑셀·미리보기·상태. 데크 / 계단실+보 제외 |
+| 69 | apply_wall_tie_color6 | 벽연결재 도면 색 240 → 6 (사용자 지정). `WALL_TIE_COLOR` 한 곳. 폭 / 위치 / MGT 그대로 |
 | 49 | apply_beam_form_detail | 보 단면에 거푸집 상세 (유로폼 / 플랫타이 / 버팀목 / 합판 / 장선 / 84각관 / 가새) |
 | 48 | apply_case_3_picker | 탭3 '케이스' 칸에서 케이스 선택 (section_case_flags), 계단실/하부경사/상부경사 체크박스 숨김 |
 
