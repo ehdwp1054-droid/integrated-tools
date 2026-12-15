@@ -92,6 +92,7 @@ KNOWN = {
         "7b9be9ecb74628a8": u"패치 1~73 적용 (마지막: apply_one_side_slab_status)",
         "e8bcdfcbfd64879c": u"패치 1~74 적용 (마지막: apply_one_side_slab_count)",
         "f5fee9e2317a154a": u"패치 1~75 적용 (마지막: apply_upslope_polyline)",
+        "e718cd50813b1591": u"패치 1~76 적용 (마지막: apply_preview_upslope_beam)",
     },
 }
 
@@ -162,6 +163,7 @@ PATCHES = [
     ("apply_one_side_slab_status.py", "_one_side and not _sides[0]"),
     ("apply_one_side_slab_count.py", "_sam_one and not _sam_sides[0]"),
     ("apply_upslope_polyline.py", "def upslope_read_prof("),
+    ("apply_preview_upslope_beam.py", "# 상부경사+보: 도면 / 탭3 상태 색과 같은 upslope_beam_layout (패치 76)"),
 ]
 
 
