@@ -91,6 +91,7 @@ KNOWN = {
         "1b5de471a05c0a67": u"패치 1~72 적용 (마지막: apply_one_side_slab_slx)",
         "7b9be9ecb74628a8": u"패치 1~73 적용 (마지막: apply_one_side_slab_status)",
         "e8bcdfcbfd64879c": u"패치 1~74 적용 (마지막: apply_one_side_slab_count)",
+        "f5fee9e2317a154a": u"패치 1~75 적용 (마지막: apply_upslope_polyline)",
     },
 }
 
@@ -160,6 +161,7 @@ PATCHES = [
     ("apply_one_side_slab_slx.py", "_nsx = [len(c) for c in (left_coords, right_coords) if c]"),
     ("apply_one_side_slab_status.py", "_one_side and not _sides[0]"),
     ("apply_one_side_slab_count.py", "_sam_one and not _sam_sides[0]"),
+    ("apply_upslope_polyline.py", "def upslope_read_prof("),
 ]
 
 
