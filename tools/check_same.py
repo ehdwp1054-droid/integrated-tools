@@ -96,6 +96,7 @@ KNOWN = {
         "f4b1b80aced6b398": u"패치 1~77 적용 (마지막: apply_stair_return_pair)",
         "725e1f40adfc2aa6": u"패치 1~78 적용 (마지막: apply_bb_floor_slope)",
         "fa5c0fa4e795d8dd": u"패치 1~79 적용 (마지막: apply_stair_wall_gap)",
+        "8fa1ca02f1d53e2e": u"패치 1~80 적용 (마지막: apply_stair_zone_revert)",
     },
 }
 
@@ -170,6 +171,7 @@ PATCHES = [
     ("apply_stair_return_pair.py", "def stair_pair_prepare("),
     ("apply_bb_floor_slope.py", "def build_bb_floor_profile("),
     ("apply_stair_wall_gap.py", "_z = 1 if gap < 200.0 - 1e-6 else 0"),
+    ("apply_stair_zone_revert.py", "STAIR_PAIR_ZONE_MIN = 600.0  # 위 계단 맨 위 바닥 폭이 이 이상"),
 ]
 
 
