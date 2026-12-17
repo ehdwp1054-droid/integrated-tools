@@ -7,7 +7,7 @@
 시스템 동바리 설계 자동화. ZWCAD 도면을 읽어(COM) 배치를 계산하고 →
 ZWCAD 에 평면 / 단면(A-A, B-B, C-C) 도면을 그리고 → MIDAS MGT 파일을 만들고 →
 엑셀 구조검토서를 VBS/VBA 로 채운다. tkinter GUI (ZWCAD 2018 스타일).
-현재 기준: **패치 1~81 적용본** (`integrated.py`, 약 14,900줄). 단계 확인은 `tools/check_same.py`.
+현재 기준: **패치 1~82 적용본** (`integrated.py`, 약 14,900줄). 단계 확인은 `tools/check_same.py`.
 
 ## 2. 실행 환경 (반드시 지킬 것)
 - **Windows 7 + Python 3.4 호환**: f-string 금지, `str.format()` 사용. 3.5+ 문법(타입힌트, `async`, `**` 언패킹 확장 등) 금지.
@@ -95,6 +95,7 @@ ZWCAD 에 평면 / 단면(A-A, B-B, C-C) 도면을 그리고 → MIDAS MGT 파�
   `BB_FLOOR_PROFS[단면]`, db `bb_floor`, 읽은 폭 = YS. 바닥선 = 슬래브 하단보다 낮은 수평 / 경사선 (피트 / 경사 피트 / 꺾인 경사).
   A-A / 층고 / 엑셀 층고 = 동바리가 가장 높은 Y 줄, 평면 A-A 선도 그 Y. B-B = 읽은 바닥 + 위치별 하부 재분해 (`bb_floor_layout`).
   MGT = generate_mgt_slope_beam(floor_y) (Y 바닥 다른 이웃은 하부 가변 링크). 벽연결재 / 탭3 색은 아직. YS 다르면 평탄 + 안내.
+  MGT Y 하부 가변 링크는 바닥이 다른 바로 그 두 기둥 사이만 (패치 82, 피트-피트 가짜 수평재 -> 맨 아래 가새 빠짐 수정).
   미리보기 (패치 81): 같은 bb_floor_layout 으로 층고 = 최고 Y 줄, Y 줄 비고 = 위치별 P17 / 하부재 / 잭 + ⚠ (`bb_floor_preview`, 대화상자 없음).
 - 데크 / RC보는 단면 선 모양이 같아 자동 판별하지 않는다 (탭1 데크 체크).
 - 좌우 슬래브 두께 다름 (패치 61, 사용자 확정): 상단 같음 / 하단만 100 이내 차이. 탭1 슬래브 = 두꺼운 쪽 (엑셀 / MGT / B-B 가 씀),

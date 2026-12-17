@@ -98,6 +98,7 @@ KNOWN = {
         "fa5c0fa4e795d8dd": u"패치 1~79 적용 (마지막: apply_stair_wall_gap)",
         "8fa1ca02f1d53e2e": u"패치 1~80 적용 (마지막: apply_stair_zone_revert)",
         "e7c69470a799ea4f": u"패치 1~81 적용 (마지막: apply_bb_floor_preview)",
+        "ed003ced7db67b9e": u"패치 1~82 적용 (마지막: apply_bb_floor_mgt_brace)",
     },
 }
 
@@ -174,6 +175,7 @@ PATCHES = [
     ("apply_stair_wall_gap.py", "_z = 1 if gap < 200.0 - 1e-6 else 0"),
     ("apply_stair_zone_revert.py", "STAIR_PAIR_ZONE_MIN = 600.0  # 위 계단 맨 위 바닥 폭이 이 이상"),
     ("apply_bb_floor_preview.py", "def bb_floor_preview("),
+    ("apply_bb_floor_mgt_brace.py", "패치 82: 하부 가변 링크(yext)는 바닥이 다른 바로 그 이웃 사이에만"),
 ]
 
 
