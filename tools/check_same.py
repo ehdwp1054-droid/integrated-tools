@@ -94,6 +94,7 @@ KNOWN = {
         "f5fee9e2317a154a": u"패치 1~75 적용 (마지막: apply_upslope_polyline)",
         "e718cd50813b1591": u"패치 1~76 적용 (마지막: apply_preview_upslope_beam)",
         "f4b1b80aced6b398": u"패치 1~77 적용 (마지막: apply_stair_return_pair)",
+        "725e1f40adfc2aa6": u"패치 1~78 적용 (마지막: apply_bb_floor_slope)",
     },
 }
 
@@ -166,6 +167,7 @@ PATCHES = [
     ("apply_upslope_polyline.py", "def upslope_read_prof("),
     ("apply_preview_upslope_beam.py", "# 상부경사+보: 도면 / 탭3 상태 색과 같은 upslope_beam_layout (패치 76)"),
     ("apply_stair_return_pair.py", "def stair_pair_prepare("),
+    ("apply_bb_floor_slope.py", "def build_bb_floor_profile("),
 ]
 
 
